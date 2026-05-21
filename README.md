@@ -1,81 +1,181 @@
-# Pistachio Image Classification 🍪
+# Pistachio Image Classification
 
-A Convolutional Neural Network (CNN) based image classification project that distinguishes between two prominent pistachio varieties commonly cultivated in Türkiye: **Kirmizi Pistachio** (Red variety) and **Siirt Pistachio**.
+A Convolutional Neural Network (CNN) that distinguishes between two prominent Turkish pistachio varieties — **Kirmizi (Red)** and **Siirt** — with a Streamlit web application for real-time classification.
 
-## 📋 Project Overview
+---
 
-This study investigates the application of computer vision systems for classifying pistachio varieties using deep learning techniques. The project employs transfer learning and convolutional neural networks to analyze an image database and achieve precise classification of pistachio types.
+## English
 
-## 🎯 Features
+### About
 
-- **CNN Model**: Custom-built convolutional neural network for image classification
-- **Web Interface**: Streamlit-based web application for easy image upload and prediction
-- **Real-time Prediction**: Upload pistachio images and get instant classification results
-- **High Accuracy**: Trained on 2,148 sample images (1,232 Red + 916 Siirt pistachios)
+This project applies computer vision and deep learning to classify pistachio varieties using an image database captured under controlled conditions. The model is trained on 2,148 sample images and deployed as an interactive web application where users can upload a pistachio image and receive an instant prediction.
 
-## 🛠️ Technologies Used
+### Features
 
-- **Deep Learning**: TensorFlow/Keras
-- **Computer Vision**: OpenCV
-- **Web Framework**: Streamlit
-- **Image Processing**: PIL (Pillow)
-- **Data Science**: NumPy, Pandas, Matplotlib
+- Binary image classification: Kirmizi Pistachio vs. Siirt Pistachio
+- Custom 5-layer CNN architecture with TensorFlow/Keras
+- Streamlit web interface for real-time image upload and prediction
+- Designed for agricultural and educational applications
 
-## 📊 Model Performance
+### Dataset
 
-- **Input Size**: 170x170 pixels
-- **Classes**: 2 (Kirmizi_Pistachio, Siirt_Pistachio)
-- **Architecture**: 5 convolutional layers with max pooling
-- **Optimizer**: Adam
-- **Loss Function**: Sparse Categorical Crossentropy
+| Property | Detail |
+|---|---|
+| Total Images | 2,148 |
+| Kirmizi (Red) | 1,232 |
+| Siirt | 916 |
+| Input Size | 170 × 170 px |
+| Classes | 2 |
 
-## 🚀 How to Run
+### Model Architecture
 
-### Prerequisites
-- Python 3.8+
-- Required packages (see requirements.txt)
+```
+Input (170, 170, 3)
+→ Conv2D → MaxPooling2D
+→ Conv2D → MaxPooling2D
+→ Conv2D → MaxPooling2D
+→ Conv2D → MaxPooling2D
+→ Conv2D → MaxPooling2D
+→ Flatten
+→ Dense → Dense (2, softmax)
+```
 
-### Installation
+- **Optimizer:** Adam
+- **Loss Function:** Sparse Categorical Crossentropy
+- **Saved Model:** `pistachiomodel.h5`
 
-1. Clone the repository:
+### How to Run
+
+**1. Clone the repository**
 ```bash
-git clone https://github.com/yourusername/pistachio-image-classification.git
+git clone https://github.com/MMertAvc/pistachio-image-classification.git
 cd pistachio-image-classification
 ```
 
-2. Install dependencies:
+**2. Install dependencies**
 ```bash
 pip install -r requirements.txt
 ```
 
-3. Run the Streamlit app:
+**3. Train the model**
+
+Open and run all cells in `Pistachio Image Classification.ipynb`. This saves `pistachiomodel.h5`.
+
+**4. Launch the Streamlit app**
 ```bash
 streamlit run app.py
 ```
 
-4. Open your browser and go to `http://localhost:8501`
+Open your browser at `http://localhost:8501`, upload a pistachio image, and get the classification result instantly.
 
-5. Upload a pistachio image and get the classification result!
-
-## 📁 Project Structure
+### Project Structure
 
 ```
-├── app.py                    # Streamlit web application
-├── pistachiomodel.h5         # Trained CNN model weights
-├── Pistachio Image Classification.ipynb  # Model training notebook
-├── requirements.txt          # Python dependencies
-└── README.md                 # Project documentation
+├── app.py                                      # Streamlit web application
+├── pistachiomodel.h5                           # Trained CNN model weights
+├── Pistachio Image Classification.ipynb        # Model training notebook
+├── requirements.txt
+└── README.md
 ```
 
-## 🤝 Contributing
+### Requirements
 
-Contributions are welcome! Please feel free to submit a Pull Request.
+```
+tensorflow
+keras
+opencv-python
+streamlit
+pillow
+numpy
+pandas
+matplotlib
+```
 
-## 📄 License
+---
 
-This project is for educational purposes. Please check the dataset licensing information before commercial use.
+## Türkçe
 
-## 🙏 Acknowledgments
+### Hakkında
 
-- Dataset source: Pistachio Image Dataset
-- Inspired by computer vision applications in agriculture
+Bu proje, kontrollü koşullarda çekilen görüntülerden oluşan bir veri tabanı kullanarak fıstık çeşitlerini sınıflandırmak için bilgisayarla görme ve derin öğrenmeyi uygular. Model, 2.148 örnek görüntü üzerinde eğitilir ve kullanıcıların fıstık görüntüsü yükleyerek anlık tahmin alabileceği etkileşimli bir web uygulaması olarak dağıtılır.
+
+### Özellikler
+
+- İkili görüntü sınıflandırması: Kırmızı Fıstık - Siirt Fıstığı
+- TensorFlow/Keras ile özel 5 katmanlı CNN mimarisi
+- Gerçek zamanlı görüntü yükleme ve tahmin için Streamlit web arayüzü
+- Tarımsal ve eğitim uygulamaları için tasarlanmıştır
+
+### Veri Seti
+
+| Özellik | Detay |
+|---|---|
+| Toplam Görüntü | 2.148 |
+| Kırmızı Fıstık | 1.232 |
+| Siirt Fıstığı | 916 |
+| Giriş Boyutu | 170 × 170 piksel |
+| Sınıf Sayısı | 2 |
+
+### Model Mimarisi
+
+```
+Giriş (170, 170, 3)
+→ Conv2D → MaxPooling2D
+→ Conv2D → MaxPooling2D
+→ Conv2D → MaxPooling2D
+→ Conv2D → MaxPooling2D
+→ Conv2D → MaxPooling2D
+→ Flatten
+→ Dense → Dense (2, softmax)
+```
+
+- **Optimizör:** Adam
+- **Kayıp Fonksiyonu:** Seyrek Kategorik Çapraz Entropi
+- **Kaydedilen Model:** `pistachiomodel.h5`
+
+### Nasıl Çalıştırılır
+
+**1. Repoyu klonlayın**
+```bash
+git clone https://github.com/MMertAvc/pistachio-image-classification.git
+cd pistachio-image-classification
+```
+
+**2. Bağımlılıkları yükleyin**
+```bash
+pip install -r requirements.txt
+```
+
+**3. Modeli eğitin**
+
+`Pistachio Image Classification.ipynb` dosyasını açın ve tüm hücreleri çalıştırın. Bu, `pistachiomodel.h5` dosyasını kaydeder.
+
+**4. Streamlit uygulamasını başlatın**
+```bash
+streamlit run app.py
+```
+
+Tarayıcınızda `http://localhost:8501` adresine gidin, bir fıstık görüntüsü yükleyin ve anında sınıflandırma sonucunu alın.
+
+### Proje Yapısı
+
+```
+├── app.py                                      # Streamlit web uygulaması
+├── pistachiomodel.h5                           # Eğitilmiş CNN model ağırlıkları
+├── Pistachio Image Classification.ipynb        # Model eğitim not defteri
+├── requirements.txt
+└── README.md
+```
+
+### Gereksinimler
+
+```
+tensorflow
+keras
+opencv-python
+streamlit
+pillow
+numpy
+pandas
+matplotlib
+```
